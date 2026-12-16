@@ -19,7 +19,7 @@ Each AI coding session can leave behind `node_modules`, virtualenvs, build cache
 ## Use it as a Claude skill
 
 - **Claude Code**: `git clone https://github.com/hashamkhan11/ai-dev-cleanup ~/.claude/skills/ai-dev-cleanup` (or copy the `ai-dev-cleanup` folder to `~/.claude/skills/`), then ask *"clean up my ~/code folder"*.
-- **Claude app**: download `ai-dev-cleanup.skill` from the [Releases](https://github.com/hashamkhan11/ai-dev-cleanup/releases) page and upload it in your Skills settings, then ask Claude to clean up a folder.
+- **Claude app**: download [`ai-dev-cleanup.skill`](https://github.com/hashamkhan11/ai-dev-cleanup/raw/main/ai-dev-cleanup.skill) and upload it in your Skills settings, then ask Claude to clean up a folder.
 
 Claude scans first, shows you SAFE and REVIEW items, and cleans only after you say yes.
 
