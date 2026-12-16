@@ -25,7 +25,7 @@ import sys
 import time
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 HOME = Path.home()
 STATE_DIR = Path(os.environ.get("AI_CLEANUP_HOME", HOME / ".ai-dev-cleanup"))
 SESSIONS_DIR = STATE_DIR / "sessions"
@@ -60,6 +60,8 @@ DEP_DIRS = {
     "coverage": JS_MARKERS,
     "target": ["Cargo.toml", "pom.xml"],
     ".gradle": ["build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"],
+    ".kotlin": ["build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"],
+    ".cxx": ["build.gradle", "build.gradle.kts"],
     ".dart_tool": ["pubspec.yaml"],
     "Pods": ["Podfile"],
     "dist": JS_MARKERS + ["pyproject.toml", "setup.py"],
@@ -342,7 +344,7 @@ def print_report(findings, root, limit):
         for i in items[:limit]:
             rel = os.path.relpath(i["path"], root)
             age = int((time.time() - i["last_active"]) / 86400) if i["last_active"] else "?"
-            print(f"  {human(i['size']):>10}  {rel}{'/' if i['is_dir'] else ''}   [{i['reason']}, {age}d idle]")
+            print(f"  {human(i['size']):>10}  {rel}{os.sep if i['is_dir'] else ''}   [{i['reason']}, {age}d idle]")
         if len(items) > limit:
             print(f"  ... and {len(items) - limit} more (use --limit or --json)")
     safe = sum(f["size"] for f in findings if f["risk"] == "safe")

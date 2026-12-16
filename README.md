@@ -39,7 +39,7 @@ python3 scripts/cleanup.py caches                               # HF/Ollama/pip/
 
 ## What it finds
 
-- **Dependencies & builds**: node_modules, .venv/venv, __pycache__, .pytest_cache, .mypy_cache, .ruff_cache, .tox, .next, .nuxt, .svelte-kit, .turbo, .parcel-cache, .vite, coverage, htmlcov, target, .gradle, .dart_tool, Pods, dist, build
+- **Dependencies & builds**: node_modules, .venv/venv, __pycache__, .pytest_cache, .mypy_cache, .ruff_cache, .tox, .next, .nuxt, .svelte-kit, .turbo, .parcel-cache, .vite, coverage, htmlcov, target, .gradle, .kotlin, .cxx, .dart_tool, Pods, dist, build
 - **Leftovers (SAFE)**: *.bak, *.orig, *.rej, *.swp, *~, *.log, *.tmp, .DS_Store, Thumbs.db, aider history and caches
 - **Leftovers (REVIEW)**: debug_*, scratch*, tmp_*, *_v2.*, *_fixed.*, *_old.*, *_SUMMARY.md, IMPLEMENTATION_*.md, *_PLAN.md, FIX_*.md, *_REPORT.md and similar AI write-ups
 - **Global caches (report only)**: npm, pnpm, Yarn, pip, uv, Hugging Face, Ollama, PyTorch hub, Playwright, Puppeteer, Go, Cargo, Gradle, Maven, Docker
